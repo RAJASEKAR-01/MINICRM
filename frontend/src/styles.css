@@ -1,0 +1,23 @@
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.rise, .stagger > * { animation: rise .5s ease both; }
+.stagger > :nth-child(2) { animation-delay: .1s; }
+.stagger > :nth-child(3) { animation-delay: .2s; }
+.stagger > :nth-child(4) { animation-delay: .3s; }
+.float { animation: float 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.aurora { background: linear-gradient(120deg, #0d0f2b, #1e1b4b, #4338ca, #6d28d9, #0d0f2b); background-size: 300% 300%; animation: drift 16s ease infinite; }
+.side { background: linear-gradient(180deg, #111436, #28225f); }
+.shine { background: linear-gradient(90deg, #fbbf24, #f9a8d4, #fbbf24); background-size: 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 4s linear infinite; }
+.lift { transition: transform .25s, box-shadow .25s; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 14px 30px #4f46e522; }
+.MuiButton-root { transition: transform .15s, box-shadow .25s, background-color .25s !important; }
+.MuiButton-contained:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #4f46e54d !important; }
+.MuiButton-root:active { transform: scale(.96); }
+tbody tr { animation: rise .4s ease both; }
+tbody tr:nth-child(2) { animation-delay: .06s; }
+tbody tr:nth-child(3) { animation-delay: .12s; }
+tbody tr:nth-child(4) { animation-delay: .18s; }
+tbody tr:nth-child(5) { animation-delay: .24s; }
+@keyframes drift { 50% { background-position: 100% 50%; } }
+@keyframes shine { to { background-position: 200% 0; } }
