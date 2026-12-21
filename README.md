@@ -1,35 +1,96 @@
+<div align="center">
+
 # Mini CRM
-React, React Router, Axios, MUI, Vite | Node, Express, MongoDB, Mongoose | JWT, bcrypt
 
-## Run locally (Node 20+, MongoDB local or Atlas)
-    cd backend && cp .env.example .env && npm install && npm run seed && npm run dev
-    cd frontend && cp .env.example .env && npm install && npm run dev
-Open http://localhost:5173. Demo logins: john@crm.com, priya@crm.com, arun@crm.com (password `Password@123`).
+A small CRM to keep track of leads, companies and follow-up tasks.
 
-## API (all under /api; only login and register are public)
-- POST /auth/register, POST /auth/login, GET /auth/me, GET /users
-- GET|POST /leads (search, status, page, limit); GET|PUT|DELETE /leads/:id; PATCH /leads/:id/status
-- GET|POST /companies; GET /companies/:id; GET /companies/:id/leads
-- GET|POST /tasks; PATCH /tasks/:id/status
-- GET /dashboard/stats?today=YYYY-MM-DD
+![React](https://img.shields.io/badge/React-18-4f46e5?style=for-the-badge&logo=react&logoColor=white)
+![MUI](https://img.shields.io/badge/MUI-6-6d28d9?style=for-the-badge&logo=mui&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-Express-161a3a?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-fbbf24?style=for-the-badge&logo=mongodb&logoColor=161a3a)
 
-## Authentication and authorization
-Login compares the password with its bcrypt hash and returns a JWT access token. The middleware verifies the token on every private route and loads the user.
-Every record belongs to a workspace. A new signup gets an empty private workspace; the three demo users share one. Users can manage records only inside their own workspace. **Only the assigned user can update a task's status**: the server compares `task.assignedTo` with the user from the token and returns 403 otherwise. The disabled button in the UI is only a convenience.
+### [Open the live app](https://mini-crm-projects.netlify.app)
 
-## Soft delete
-Delete sets `isDeleted: true`. A Mongoose query hook hides these leads from lists, search, counts and company pages; the dashboard aggregation filters them explicitly. Their tasks are hidden too.
+</div>
 
-## Qualified leads
-The assignment defines only New, Contacted and Lost, so "Contacted" is counted as Qualified.
+I built this for a MERN interview assignment. To try it, sign up with any email and a password of at least 8 characters. You get your own private workspace.
 
-## Folders
-`backend/src`: models, controllers, routes, middleware. `frontend/src`: pages, components, context, services.
+> The backend runs on a free plan, so the first request can take about a minute.
+<img width="1915" height="902" alt="image" src="https://github.com/user-attachments/assets/8aa6a26d-35cf-42ac-89ed-009a893e48fb" />
 
-## Deployment
-1. MongoDB Atlas: create a cluster and copy the connection string.
-2. Render (root `backend`): build `npm install`, start `npm start`; set MONGODB_URI, JWT_SECRET, JWT_EXPIRES_IN, CLIENT_URL (the Netlify URL, no trailing slash). Seed once from your computer using the Atlas URI.
-3. Netlify (base `frontend`): build `npm run build`, publish `frontend/dist`; set VITE_API_BASE_URL to `https://<your-api>.onrender.com/api`.
+## What you can do
 
-## Submission
-Push both folders to one GitHub repository and submit its link with the live URL.
+| Module | Features |
+|---|---|
+| Dashboard | Total leads, qualified leads, tasks due today, completed tasks |
+| Leads | Add, edit, search, filter by status, paginate, soft delete |
+| Companies | Add a company and see the leads linked to it |
+| Tasks | Create tasks for leads and mark them done |
+| Accounts | Sign up and log in |
+
+## Decisions worth knowing
+
+**Who can change what.** Every private route checks the JWT. Only the person a task is assigned to can change its status. The server compares the task with the logged-in user and returns `403` otherwise, so hiding a button is never the only protection.
+
+**Private workspaces.** Every record belongs to a workspace, and every query is filtered by it. One account can't read another's data.
+
+**Soft delete.** Deleting a lead sets `isDeleted: true`. It disappears from lists, search and dashboard counts, but stays in the database.
+
+**Qualified leads.** The assignment lists only New, Contacted and Lost, so I count Contacted leads as qualified.
+
+## Run it on your machine
+
+You need Node 20 or later and a MongoDB database.
+
+**Backend**: create `backend/.env`
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=a_long_random_string
+JWT_EXPIRES_IN=1d
+CLIENT_URL=http://localhost:5173
+```
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+**Frontend**: in a second terminal
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+## API
+
+All routes start with `/api`. Only register and login are public.
+
+| Method | Route |
+|---|---|
+| POST | `/auth/register`, `/auth/login` |
+| GET | `/auth/me`, `/users`, `/dashboard/stats` |
+| GET, POST | `/leads`, `/companies`, `/tasks` |
+| GET, PUT, DELETE | `/leads/:id` |
+| PATCH | `/leads/:id/status`, `/tasks/:id/status` |
+| GET | `/companies/:id`, `/companies/:id/leads` |
+
+## Hosting
+
+Frontend on Netlify, backend on Render, database on MongoDB Atlas.
+
+---
+
+<div align="center">
+
+Made by **Rajasekar**
+
+[Portfolio](https://rajasekar-modern-portfolio.vercel.app) | [LinkedIn](https://linkedin.com/in/rajasekar-developer) | [GitHub](https://github.com/RAJASEKAR-01)
+
+</div>
